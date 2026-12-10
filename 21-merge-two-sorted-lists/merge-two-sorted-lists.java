@@ -15,7 +15,7 @@ class Solution {
             ListNode c1=list1;
             ListNode c2=list2;
             while(c1!=null && c2!=null){
-                if(c1.val==c2.val){
+                if(c1.val<=c2.val){
                 dummy.next=c1;
                 dummy=dummy.next;
                 c1=c1.next;
@@ -25,11 +25,7 @@ class Solution {
                 dummy=dummy.next;
                 c2=c2.next;
             }
-            else{
-                dummy.next=c1;;
-                dummy=dummy.next;
-                c1=c1.next;
-            }
+            
             }
             if(c1==null){
                 dummy.next=c2;
