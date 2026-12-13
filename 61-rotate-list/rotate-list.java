@@ -21,8 +21,7 @@ class Solution {
         }
         k=k%n;
         if(k==0) return head;
-        int m=n-(k);
-        for(int i=0;i<m-1;i++){
+        for(int i=0;i<n-k-1;i++){
           point=point.next;
         }
         ListNode newh=point.next;
