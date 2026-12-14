@@ -1,37 +1,25 @@
- class MyStack{
-        ArrayList<Character> list= new ArrayList<Character>();
-        public void push(char data){
-            list.add(data);
-        }
-        public void pop(){
-           if(list.isEmpty()){
-                return;
-            }
-            list.remove(list.size()-1); 
-        }
-    }
 class Solution {
-   
     public boolean isValid(String s) {
-        MyStack obj=new MyStack();
-        for(int i=0;i<s.length();i++){
-            if(s.charAt(i)=='{' || s.charAt(i)=='[' || s.charAt(i)=='(') obj.push(s.charAt(i));
-          else{
-            if(obj.list.isEmpty()){
-                return false;
+        int n=s.length();
+        if(n%2!=0) return false;
+        Deque<Character> stack=new ArrayDeque<>();
+        for(int i=0;i<n;i++){
+            if(s.charAt(i)=='{' || s.charAt(i)=='[' || s.charAt(i)=='('){
+                stack.push(s.charAt(i));
             }
-            char top = obj.list.get(obj.list.size() - 1);
-                
-                if (s.charAt(i) == '}' && top != '{') return false;
-                if (s.charAt(i) == ']' && top != '[') return false;
-                if ( s.charAt(i)== ')' && top != '(') return false;
-                
-                obj.pop();
-
-          }
-
-        }
-        return obj.list.isEmpty();
-    
+            else if(s.charAt(i)==']'){
+                if(stack.size()!=0 && stack.pop()=='[') continue;
+                else return false;
+                }
+            else if(s.charAt(i)=='}'){
+                if(stack.size()!=0 && stack.pop()=='{') continue;
+                else return false;
+                }
+            else if(stack.size()!=0 ||s.charAt(i)==')'){
+                if(stack.size()!=0 && stack.pop()=='(') continue;
+                else return false;
+                }               
+    }
+    return stack.isEmpty();
     }
 }
